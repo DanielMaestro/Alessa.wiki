@@ -1,6 +1,6 @@
 ## Alessa Lexer (Short name ALex)
 
-Similar to the T-SQL syntax, ALex a lexer using the [Irony](https://www.nuget.org/packages/Irony) parser kit. Its purpose is to add additional functionality to the current T-SQL language, using the string concatenation for adding filters at the end of the SQL string.
+Similar to the T-SQL syntax, ALex is a lexer that uses the [Irony](https://www.nuget.org/packages/Irony) parser kit. Its purpose is to add additional functionality to the current T-SQL language, using the string concatenation for adding filters at the end of the SQL string.
 
 Actually ALex **does not** support:
 * Nested/Sub queries.
@@ -17,7 +17,8 @@ Distinct()
 ```
 It is converted to:
 ```TSQL
-SELECT DISTINCT [Col1], [Col2] FROM [MyTable]
+SELECT DISTINCT [Col1], [Col2]
+FROM [MyTable]
 ```
 
 ### Select
@@ -110,7 +111,7 @@ From(My.Table)
 Select(My.Col1, My.Col2)
 Filter(My.Col1 IS NOT NULL)
 OrderBY(My.Col1 DESC, My.Col2 ASC)
-Page(1)
+Page(2) -- Paging starts from 1
 Limit(10)
 
 -- T-SQL
@@ -142,4 +143,4 @@ RIGHT JOIN [OtherTable] AS [A5] ON ([My].[Col1] = [A2].[Col1])
 LEFT JOIN [OtherTable] ON ([My].[Col1] = [A3].[Col1] AND [A3].[Col2] < [My].[Col2])
 ```
 
-You can look at the ALex.Test project for a full list of samples.
+You can look at the [ALex.Test](https://github.com/DanielMaestro/Alessa/tree/master/Tests/ALex.Test) project for a full list of samples.
